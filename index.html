@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>OCULUS</title>
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ff00;
+    font-family:"Courier New",monospace;
+    overflow-x:hidden;
+}
+body::before{
+    content:"";
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:url("https://i.imgur.com/8yZQFQp.gif");
+    opacity:0.05;
+    z-index:-1;
+}
+.center{text-align:center;margin-top:12vh;}
+.title{font-size:48px;letter-spacing:5px;animation:glitch 1.5s infinite;}
+.subtitle{margin-top:15px;font-size:18px;opacity:0.8;}
+.box{margin:40px auto;width:85%;max-width:700px;border:1px solid #00ff00;padding:20px;animation:flicker 3s infinite;text-align:left;}
+.location{margin-bottom:25px;border-bottom:1px dashed #00ff00;padding-bottom:15px;}
+.name{font-size:18px;color:#00ffaa;}
+.coords{font-size:15px;margin-top:5px;}
+.status{margin-top:5px;color:red;}
+.desc{margin-top:5px;font-style:italic;}
+.warning{color:red;margin-top:30px;font-size:14px;animation:flicker 2s infinite;}
+@keyframes glitch{0%{text-shadow:2px 0 red,-2px 0 blue;}50%{text-shadow:-2px 0 red,2px 0 blue;}100%{text-shadow:2px 0 red,-2px 0 blue;}}
+@keyframes flicker{0%,100%{opacity:1;}50%{opacity:0.8;}60%{opacity:0.6;}}
+</style>
+</head>
+<body>
+<div class="center">
+<div class="title">OCULUS TE VIGILA</div>
+<div class="subtitle">Sistema de observación activa</div>
+
+<div class="box">
+<strong>ARCHIVOS DE UBICACIÓN</strong>
+
+<div class="location">
+<div class="name">📍 Orfanato</div>
+<div class="coords">32.561887, -116.560972</div>
+<div class="status">Estado: Monitoreo pasivo</div>
+</div>
+
+<div class="location">
+<div class="name">📍 Casa de Romina</div>
+<div class="coords">32.560304, -116.574931</div>
+<div class="status">Estado: INVESTIGACIÓN ACTIVA</div>
+<div class="desc">Descripción: Información en curso</div>
+</div>
+
+<div class="location">
+<div class="name">📍 Clown Motel</div>
+<div class="coords">38°04'20.2"N 117°14'16.4"W</div>
+<div class="status">Estado: Monitoreo pasivo</div>
+</div>
+
+</div>
+
+<div class="warning">⚠ Todo movimiento está siendo observado ⚠</div>
+</div>
+</body>
+</html>
