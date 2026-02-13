@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>OCULUS - Sistema Global</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ff00;
+    font-family:monospace;
+    overflow:hidden;
+}
+
+header{
+    text-align:center;
+    padding:10px;
+    border-bottom:1px solid #00ff00;
+}
+
+#map{
+    height:60vh;
+}
+
+.panel{
+    display:flex;
+    justify-content:space-around;
+    padding:10px;
+}
+
+canvas{
+    background:#001100;
+    border:1px solid #00ff00;
+}
+
+#signals, #iaBox{
+    width:30%;
+    border:1px solid #00ff00;
+    padding:5px;
+    height:150px;
+    overflow:auto;
+}
+</style>
+</head>
+
+<body>
+
+<header>🌐 OCULUS - MONITOREO GLOBAL ACTIVO</header>
+
+<div id="map"></div>
+
+<div class="panel">
+    <canvas id="chart" width="400" height="150"></canvas>
+    <div id="signals"></div>
+    <div id="iaBox">🧠 IA iniciando...</div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+
+/* MAPA */
+var map = L.map('map').setView([20,0],2);
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(map);
+
+/* PUNTOS GLOBALES + TECATE */
+var puntos = [
+[32.561887,-116.560972],
+[32.560304,-116.574931],
+[38.072278,-117.237889],
+[35.6895,139.6917],
+[51.5074,-0.1278],
+[40.7128,-74.0060],
+[32.5667,-116.6270],
+[32.5681,-116.6234],
+[32.5525,-116.6200],
+[32.5800,-116.6100],
+[32.5705,-116.6333]
+];
+
+var marcadores=[];
+var lineas=[];
+
+/* CREAR MARCADORES */
+puntos.forEach(p=>{
+    var marker=L.circleMarker(p,{
+        radius:6,
+        color:"#00ff00",
+        fillColor:"#00ff00",
+        fillOpacity:0.8
+    }).addTo(map);
+    marcadores.push(marker);
+});
+
+/* CONECTAR TODOS */
+for(let i=0;i<puntos.length;i++){
+    for(let j=i+1;j<puntos.length;j++){
+        var linea=L.polyline([puntos[i],puntos[j]],{
+            color:"#00ff00",
+            weight:1,
+            opacity:0.2
+        }).addTo(map);
+        lineas.push(linea);
+    }
+}
+
+/* GRÁFICA */
+var canvas=document.getElementById("chart");
+var ctx=canvas.getContext("2d");
+var data=[];
+
+for(let i=0;i<40;i++){data.push(Math.random()*100);}
+
+function drawChart(){
+    ctx.fillStyle="#001100";
+    ctx.fillRect(0,0,400,150);
+
+    ctx.strokeStyle="#00ff00";
+    ctx.beginPath();
+
+    for(let i=0;i<data.length;i++){
+        let x=i*10;
+        let y=150-data[i];
+        if(i===0){ctx.moveTo(x,y);}
+        else{ctx.lineTo(x,y);}
+    }
+
+    ctx.stroke();
+
+    data.shift();
+    data.push(Math.random()*100);
+}
+
+setInterval(drawChart,100);
+
+/* SEÑALES */
+var mensajes=[
+"Señal interceptada...",
+"Transmisión cifrada...",
+"Interferencia detectada...",
+"Actividad sospechosa...",
+"Escaneo satelital activo..."
+];
+
+function nuevaSeñal(){
+    var box=document.getElementById("signals");
+    var msg=document.createElement("div");
+    msg.innerText="> "+mensajes[Math.floor(Math.random()*mensajes.length)];
+    box.prepend(msg);
+    if(box.childNodes.length>8){
+        box.removeChild(box.lastChild);
+    }
+}
+setInterval(nuevaSeñal,3000);
+
+/* IA SIMULADA */
+function decisionIA(){
+    var nivel=data[data.length-1];
+    var ia=document.getElementById("iaBox");
+
+    if(nivel>80){
+        ia.innerHTML="🚨 PROTOCOLO ROJO ACTIVADO";
+        document.body.style.background="#220000";
+        iluminarLineas();
+        parpadearPuntos();
+    }
+    else if(nivel>60){
+        ia.innerHTML="⚠ AUMENTANDO VIGILANCIA EN TECATE";
+        document.body.style.background="black";
+        iluminarLineas();
+    }
+    else{
+        ia.innerHTML="🟢 SISTEMA ESTABLE";
+        document.body.style.background="black";
+    }
+}
+
+setInterval(decisionIA,2000);
+
+/* ILUMINAR LÍNEAS */
+function iluminarLineas(){
+    lineas.forEach(l=>{
+        l.setStyle({opacity:0.8});
+        setTimeout(()=>l.setStyle({opacity:0.2}),500);
+    });
+}
+
+/* PARPADEO PUNTOS */
+function parpadearPuntos(){
+    marcadores.forEach(m=>{
+        m.setStyle({color:"red",fillColor:"red"});
+        setTimeout(()=>{
+            m.setStyle({color:"#00ff00",fillColor:"#00ff00"});
+        },500);
+    });
+}
+
+</script>
+
+</body>
+</html>
+<div id="mensajeRomina">
+🕶 ROMINA — ESTO NO ES UN JUEGO
+</div>
+#mensajeRomina{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:32px;
+    color:red;
+    text-shadow:0 0 15px red;
+    animation:parpadeo 1s infinite;
+    z-index:9999;
+}
+
+@keyframes parpadeo{
+    0%{opacity:1;}
+    50%{opacity:0.3;}
+    100%{opacity:1;}
+}
++
